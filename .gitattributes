@@ -1,0 +1,4 @@
+# Preserve the original bytes used for index checksums across checkouts.
+/data/** -text
+/index/** -text
+/results/** -text

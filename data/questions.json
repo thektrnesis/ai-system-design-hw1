@@ -1,0 +1,323 @@
+[
+  {
+    "id": "L01",
+    "type": "local",
+    "question": "Как записать строку с большим количеством апострофов, чтобы не удваивать каждый из них?",
+    "expected_section_ids": [
+      "4.1.2.4"
+    ],
+    "evidence": "dollar quoting"
+  },
+  {
+    "id": "L02",
+    "type": "local",
+    "question": "Можно ли закомментировать целый блок SQL, если внутри уже есть комментарий /* ... */?",
+    "expected_section_ids": [
+      "4.1.5"
+    ],
+    "evidence": "These block comments nest"
+  },
+  {
+    "id": "L03",
+    "type": "local",
+    "question": "Могу ли я рассчитывать, что аргументы функции в SQL вычислятся строго слева направо?",
+    "expected_section_ids": [
+      "4.2.14"
+    ],
+    "evidence": "not necessarily evaluated left-to-right"
+  },
+  {
+    "id": "L04",
+    "type": "local",
+    "question": "Гарантирует ли столбец IDENTITY уникальные значения без отдельного ограничения?",
+    "expected_section_ids": [
+      "5.3"
+    ],
+    "evidence": "does not guarantee uniqueness"
+  },
+  {
+    "id": "L05",
+    "type": "local",
+    "question": "Как запретить несколько NULL в столбце с ограничением UNIQUE?",
+    "expected_section_ids": [
+      "5.5.3"
+    ],
+    "evidence": "UNIQUE NULLS NOT DISTINCT"
+  },
+  {
+    "id": "L06",
+    "type": "local",
+    "question": "Если изменить значение по умолчанию у столбца через ALTER TABLE, обновятся ли старые строки?",
+    "expected_section_ids": [
+      "5.7.5"
+    ],
+    "evidence": "doesn't affect any existing rows"
+  },
+  {
+    "id": "L07",
+    "type": "local",
+    "question": "Как планировщик понимает, что некоторые партиции можно вообще не читать из-за условия WHERE?",
+    "expected_section_ids": [
+      "5.12.4"
+    ],
+    "evidence": "it excludes (prunes) the partition"
+  },
+  {
+    "id": "L08",
+    "type": "local",
+    "question": "Как из подзапроса в FROM обратиться к столбцам таблицы, указанной левее него?",
+    "expected_section_ids": [
+      "7.2.1.5"
+    ],
+    "evidence": "reference columns provided by preceding FROM items"
+  },
+  {
+    "id": "L09",
+    "type": "local",
+    "question": "Почему пагинация через LIMIT и OFFSET иногда даёт непредсказуемые наборы строк?",
+    "expected_section_ids": [
+      "7.6"
+    ],
+    "evidence": "an unpredictable subset"
+  },
+  {
+    "id": "L10",
+    "type": "local",
+    "question": "Как при рекурсивном обходе графа в SQL обнаружить повторное посещение вершины?",
+    "expected_section_ids": [
+      "7.8.2.2"
+    ],
+    "evidence": "an array of the already-visited values"
+  },
+  {
+    "id": "H01",
+    "type": "hierarchical",
+    "question": "В каком общем разделе разбираются лексические правила SQL для имён, операторов и комментариев?",
+    "expected_section_ids": [
+      "4.1"
+    ],
+    "children": [
+      "4.1.1",
+      "4.1.3",
+      "4.1.5"
+    ]
+  },
+  {
+    "id": "H02",
+    "type": "hierarchical",
+    "question": "Где собраны способы записи строковых, числовых и битовых литералов в запросе?",
+    "expected_section_ids": [
+      "4.1.2"
+    ],
+    "children": [
+      "4.1.2.1",
+      "4.1.2.5",
+      "4.1.2.6"
+    ]
+  },
+  {
+    "id": "H03",
+    "type": "hierarchical",
+    "question": "Какой раздел объединяет все способы передать функции аргументы — по порядку, по имени и в смешанной форме?",
+    "expected_section_ids": [
+      "4.3"
+    ],
+    "children": [
+      "4.3.1",
+      "4.3.2",
+      "4.3.3"
+    ]
+  },
+  {
+    "id": "H04",
+    "type": "hierarchical",
+    "question": "Где описаны ограничения целостности таблицы от CHECK и NOT NULL до первичных и внешних ключей?",
+    "expected_section_ids": [
+      "5.5"
+    ],
+    "children": [
+      "5.5.1",
+      "5.5.2",
+      "5.5.4",
+      "5.5.5"
+    ]
+  },
+  {
+    "id": "H05",
+    "type": "hierarchical",
+    "question": "Где найти все операции изменения существующей таблицы, включая добавление и удаление колонок, смену типа и переименование?",
+    "expected_section_ids": [
+      "5.7"
+    ],
+    "children": [
+      "5.7.1",
+      "5.7.2",
+      "5.7.6",
+      "5.7.8"
+    ]
+  },
+  {
+    "id": "H06",
+    "type": "hierarchical",
+    "question": "В каком разделе вместе объясняются создание схем, порядок поиска объектов и привилегии на схемы?",
+    "expected_section_ids": [
+      "5.10"
+    ],
+    "children": [
+      "5.10.1",
+      "5.10.3",
+      "5.10.4"
+    ]
+  },
+  {
+    "id": "H07",
+    "type": "hierarchical",
+    "question": "Какой раздел про декларативное секционирование объединяет пример настройки, обслуживание партиций и ограничения этого подхода?",
+    "expected_section_ids": [
+      "5.12.2"
+    ],
+    "children": [
+      "5.12.2.1",
+      "5.12.2.2",
+      "5.12.2.3"
+    ]
+  },
+  {
+    "id": "H08",
+    "type": "hierarchical",
+    "question": "Где собраны способы задавать источники строк в FROM, включая соединения таблиц, подзапросы и табличные функции?",
+    "expected_section_ids": [
+      "7.2.1"
+    ],
+    "children": [
+      "7.2.1.1",
+      "7.2.1.3",
+      "7.2.1.4"
+    ]
+  },
+  {
+    "id": "H09",
+    "type": "hierarchical",
+    "question": "Где вместе описаны варианты использования WITH, включая рекурсию, материализацию и изменение данных?",
+    "expected_section_ids": [
+      "7.8"
+    ],
+    "children": [
+      "7.8.2",
+      "7.8.3",
+      "7.8.4"
+    ]
+  },
+  {
+    "id": "H10",
+    "type": "hierarchical",
+    "question": "В каком разделе про рекурсивные запросы разобраны и порядок обхода дерева, и обнаружение циклов?",
+    "expected_section_ids": [
+      "7.8.2"
+    ],
+    "children": [
+      "7.8.2.1",
+      "7.8.2.2"
+    ]
+  },
+  {
+    "id": "X01",
+    "type": "cross-reference",
+    "question": "В описании вызова оператора упомянуты правила для его имени. Куда ведёт ссылка на перечень допустимых символов?",
+    "expected_section_ids": [
+      "4.1.3"
+    ],
+    "from_id": "4.2.5",
+    "evidence": "An operator name is a sequence"
+  },
+  {
+    "id": "X02",
+    "type": "cross-reference",
+    "question": "Из описания агрегатных выражений хочу перейти к общим правилам сортировки результата. Где по ссылке объясняется порядок NULL?",
+    "expected_section_ids": [
+      "7.5"
+    ],
+    "from_id": "4.2.7",
+    "evidence": "NULLS FIRST is the default"
+  },
+  {
+    "id": "X03",
+    "type": "cross-reference",
+    "question": "В описании констант нестандартных типов есть отсылка к преобразованию произвольных выражений. Где сравниваются две формы приведения типа?",
+    "expected_section_ids": [
+      "4.2.9"
+    ],
+    "from_id": "4.1.2.7",
+    "evidence": "two equivalent syntaxes"
+  },
+  {
+    "id": "X04",
+    "type": "cross-reference",
+    "question": "Куда из основ создания таблиц ведёт ссылка на правила выбора имён столбцов, включая имена в двойных кавычках?",
+    "expected_section_ids": [
+      "4.1.1"
+    ],
+    "from_id": "5.1",
+    "evidence": "A delimited identifier is always an identifier"
+  },
+  {
+    "id": "X05",
+    "type": "cross-reference",
+    "question": "В инструкции по удалению столбца дана ссылка на общий механизм зависимостей. Где объяснено, как работает каскадное удаление объектов?",
+    "expected_section_ids": [
+      "5.15"
+    ],
+    "from_id": "5.7.2",
+    "evidence": "all the dependent objects will be removed"
+  },
+  {
+    "id": "X06",
+    "type": "cross-reference",
+    "question": "Из описания наследования таблиц хочу перейти к правилам ограничения доступа к отдельным строкам. Где по ссылке указано, что происходит при отсутствии политик?",
+    "expected_section_ids": [
+      "5.9"
+    ],
+    "from_id": "5.11",
+    "evidence": "a default-deny policy"
+  },
+  {
+    "id": "X07",
+    "type": "cross-reference",
+    "question": "В разделе о RETURNING есть отсылка к устройству списка вывода SELECT. Какой раздел служит целью этой ссылки?",
+    "expected_section_ids": [
+      "7.3"
+    ],
+    "from_id": "6.4",
+    "evidence": "which columns of the intermediate table are actually output"
+  },
+  {
+    "id": "X08",
+    "type": "cross-reference",
+    "question": "В примере подзапроса в FROM предлагают задать строки на месте. Где по ссылке описано создание таблицы из констант без записи на диск?",
+    "expected_section_ids": [
+      "7.7"
+    ],
+    "from_id": "7.2.1.3",
+    "evidence": "constant table"
+  },
+  {
+    "id": "X09",
+    "type": "cross-reference",
+    "question": "При обсуждении GROUP BY автор ссылается на другой способ удалить дубли строк. Где он описан?",
+    "expected_section_ids": [
+      "7.3.3"
+    ],
+    "from_id": "7.2.3",
+    "evidence": "elimination of duplicate rows"
+  },
+  {
+    "id": "X10",
+    "type": "cross-reference",
+    "question": "Раздел о командах изменения данных внутри WITH ссылается на способ получить изменённые строки без дополнительного запроса. Где его описание?",
+    "expected_section_ids": [
+      "6.4"
+    ],
+    "from_id": "7.8.4",
+    "evidence": "avoids performing an extra database query"
+  }
+]
