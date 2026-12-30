@@ -6,7 +6,7 @@ import re
 import xml.etree.ElementTree as ET
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 PAGES = DATA / "pg17"
 TYPES = ("local", "hierarchical", "cross-reference")

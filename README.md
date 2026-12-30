@@ -24,11 +24,11 @@
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py --replay
+python -m pip install -r src/requirements.txt
+python src/main.py --replay
 ```
 
-`--replay` запускает поиск и оценку по готовому индексу. Для пересборки индекса из HTML выполните `python main.py`. При первой сборке потребуются `curl` и доступ к Hugging Face для загрузки модели и токенизатора (около 464 МиБ).
+`--replay` запускает поиск и оценку по готовому индексу. Для пересборки индекса из HTML выполните `python src/main.py`. При первой сборке потребуются `curl` и доступ к Hugging Face для загрузки модели и токенизатора (около 464 МиБ).
 
 Оба режима перезаписывают [метрики](results/metrics.csv) и [выдачу по запросам](results/rankings.jsonl).
 
@@ -36,12 +36,12 @@ python main.py --replay
 
 | Путь | Назначение |
 |---|---|
-| [main.py](main.py) | Запуск эксперимента, чтение и запись индекса |
-| [corpus.py](corpus.py) | Разбор HTML, восстановление дерева и проверка разметки |
-| [embedding.py](embedding.py) | Нарезка текста и вычисление векторов |
-| [search.py](search.py) | Ранжирование разделов и агрегация по дереву |
-| [evaluate.py](evaluate.py) | Сравнение векторов и расчёт метрик |
-| [requirements.txt](requirements.txt) | Версии зависимостей |
+| [src/main.py](src/main.py) | Запуск эксперимента, чтение и запись индекса |
+| [src/corpus.py](src/corpus.py) | Разбор HTML, восстановление дерева и проверка разметки |
+| [src/embedding.py](src/embedding.py) | Нарезка текста и вычисление векторов |
+| [src/search.py](src/search.py) | Ранжирование разделов и агрегация по дереву |
+| [src/evaluate.py](src/evaluate.py) | Сравнение векторов и расчёт метрик |
+| [src/requirements.txt](src/requirements.txt) | Версии зависимостей |
 | [data/](data/) | Исходные страницы, вопросы и эталоны |
 | [index/](index/) | Фрагменты, векторы, параметры и контрольные суммы |
 | [results/](results/) | Метрики, выдача и отчёт об эксперименте |
